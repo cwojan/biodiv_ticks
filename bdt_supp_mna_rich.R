@@ -7,12 +7,18 @@
 library(tidyverse)
 
 # read data
-mammal_community_df <- read_rds("processed_data/mammal_community_df_2026-04-24.rds") 
+mammal_community_df <- read_rds(
+  "processed_data/mammal_community_df_2026-04-24.rds"
+)
 
 ## filter and select
 mammal_mna_rich <- mammal_community_df %>%
-  mutate(region = case_when(domain_id %in% c("D01", "D02") ~ "Northeast",
-                            domain_id == "D05" ~ "Upper Midwest")) %>%
+  mutate(
+    region = case_when(
+      domain_id %in% c("D01", "D02") ~ "Northeast",
+      domain_id == "D05" ~ "Upper Midwest"
+    )
+  ) %>%
   select(plot_session, region, richness, total_mna) %>%
   distinct()
 
@@ -22,8 +28,10 @@ ggplot(mammal_mna_rich, aes(x = factor(richness), y = total_mna)) +
   geom_boxplot(fill = NA, color = "black") +
   geom_abline(slope = 1, intercept = 0, linetype = "dashed", color = "black") +
   facet_grid(region ~ .) +
-  labs(x = "Species Richness", y = "Minimum Number Alive (All Species)") +
+  labs(x = "Species Richness", y = "Active Community Size") +
   theme_bw() +
-  theme(axis.title = element_text(size = 16),
-        axis.text = element_text(size = 12),
-        strip.text = element_text(size = 16))
+  theme(
+    axis.title = element_text(size = 16),
+    axis.text = element_text(size = 12),
+    strip.text = element_text(size = 16)
+  )
